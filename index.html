@@ -856,6 +856,13 @@ footer.bg-window { background: rgba(13, 15, 66, 0.9); }
 .turn-strip .more { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
 .turn-strip:hover .more, .turn-strip:focus-visible .more { color: var(--gold-bright); }
 @media (max-width: 640px) { .turn-strip { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: 20px; } .turn-strip .more { grid-column: 2; } }
+
+/* A division spot with no photo shows the division's icon, large, on the blueprint grid (Structural since 2026-11-22) */
+.photo-slot.is-art { background-color: var(--navy); }
+.ph-art { display: grid; place-items: center; width: 100%; height: 100%; }
+.ph-art svg { width: clamp(64px, 32%, 150px); height: auto; aspect-ratio: 1 / 1; fill: none; stroke: var(--gold); stroke-width: 2.2px; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s ease; }
+.ph-art svg * { vector-effect: non-scaling-stroke; } /* the same fine line at every size */
+.div-panel:hover .ph-art svg, .div-panel:focus-visible .ph-art svg { stroke: var(--gold-bright); }
 </style>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -976,7 +983,7 @@ footer.bg-window { background: rgba(13, 15, 66, 0.9); }
           <div class="div-body"><span class="div-id"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5z"/><path d="M16 5v7M16 21v6M5 18h6"/><path d="M16 13.5v6" stroke-dasharray="1.5 2.5"/></svg><span class="div-n">02</span></span><span class="c">Concepts</span><p>Open-floor-plan transformations and interior remodeling.</p><span class="more">See Concepts</span></div>
         </a>
         <a class="div-panel" href="#structural">
-          <div class="photo-slot" data-photo="div-structural" data-note="LVL beam set in an opened wall"></div>
+          <div class="photo-slot" data-photo="div-structural" data-art="structural"></div>
           <div class="div-body"><span class="div-id"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h26v5H3z"/><path d="M8 13v15M24 13v15M5 28h6M21 28h6"/></svg><span class="div-n">03</span></span><span class="c">Structural</span><p>LVL beams, flitch plates and headers, supplied or installed.</p><span class="more">See Structural</span></div>
         </a>
         <a class="div-panel" href="#demo">
@@ -1064,7 +1071,7 @@ footer.bg-window { background: rgba(13, 15, 66, 0.9); }
 </section>
 <section class="section wd" id="structural">
   <div class="wrap wd-grid">
-    <div class="wd-media" data-reveal><div class="photo-slot" data-photo="div-structural"></div></div>
+    <div class="wd-media" data-reveal><div class="photo-slot" data-photo="div-structural" data-art="structural"></div></div>
     <div class="wd-body" data-reveal>
       <span class="div-id"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h26v5H3z"/><path d="M8 13v15M24 13v15M5 28h6M21 28h6"/></svg><span class="div-n">03</span></span>
       <h2>Structural</h2>
@@ -1343,7 +1350,6 @@ const PROJECTS = [
   { id: 'finished-home', category: 'construction', kinds: ['completed'], title: 'Finished two-story home', photos: [{ src: 'photos/slots/page-construction.jpg', alt: 'Finished two-story house with a stone base, tapered white columns and wraparound balconies, a gabled entry with green double doors and a paver driveway in front' }] },
   { id: 'modern-kitchen', category: 'concepts', kinds: ['interior', 'completed'], title: 'Modern kitchen with a wood island', photos: [{ src: 'photos/slots/div-concepts.jpg', alt: 'Finished modern kitchen with white cabinets, a wood island and a dark marble floor' }] },
   { id: 'shingle-home', category: 'construction', kinds: ['site'], title: 'Shingle-style home with a wraparound porch', photos: [{ src: 'photos/slots/div-construction.jpg', alt: 'New shingle-style house with a wraparound porch, exterior nearly finished' }] },
-  { id: 'pilings-framing', category: 'structural', kinds: ['structural', 'site'], title: 'Framing on pilings by the water', photos: [{ src: 'photos/slots/div-structural.jpg', alt: 'House framed on tall pilings by the water, roof framing going up under a blue sky' }] },
   { id: 'opened-addition', category: 'demo', kinds: ['demolition', 'site'], title: 'Opened up for a renovation and addition', photos: [{ src: 'photos/slots/div-demo.jpg', alt: 'House under a major renovation and addition: the original shingled section opened up, new framing and sheathing going up with blue roof underlayment, a worker on the roof' }] }
 ];
 
@@ -1357,11 +1363,11 @@ const CATEGORY_NAMES = { construction: 'Building', concepts: 'Concepts', structu
 const PHOTOS = {
   'div-construction': { src: 'photos/slots/div-construction.jpg', alt: 'New shingle-style house with a wraparound porch, exterior nearly finished' },
   'div-concepts': { src: 'photos/slots/div-concepts.jpg', alt: 'Finished modern kitchen with white cabinets, a wood island and a dark marble floor' },
-  'div-structural': { src: 'photos/slots/div-structural.jpg', alt: 'House framed on tall pilings by the water, roof framing going up under a blue sky' },
+  'div-structural': { src: '', alt: '' }, // his structural picture was taken down at his request on 2026-11-22; the Structural icon shows here until he gives a new photo
   'div-demo': { src: 'photos/slots/div-demo.jpg', alt: 'House under a major renovation and addition: the original shingled section opened up, new framing and sheathing going up with blue roof underlayment, a worker on the roof' },
   'page-construction': { src: 'photos/slots/page-construction.jpg', alt: 'Finished two-story house with a stone base, tapered white columns and wraparound balconies, a gabled entry with green double doors and a paver driveway in front' },
   'page-concepts': { src: 'photos/slots/div-concepts.jpg', alt: 'Finished modern kitchen with white cabinets, a wood island and a dark marble floor' },
-  'page-structural': { src: 'photos/slots/div-structural.jpg', alt: 'House framed on tall pilings by the water, roof framing going up under a blue sky' },
+  'page-structural': { src: '', alt: '' },
   'page-demo': { src: 'photos/slots/div-demo.jpg', alt: 'House under a major renovation and addition: the original shingled section opened up, new framing and sheathing going up with blue roof underlayment, a worker on the roof' },
   'concepts-before': { src: '', alt: '' },
   'concepts-after': { src: '', alt: '' },
@@ -1557,7 +1563,7 @@ const FEATURED = { photo: 'video/featured-poster.jpg', alt: 'Drone view of a fra
   function fillSlot(slot) {
     const ph = PHOTOS[slot.dataset.photo] || {};
     slot.textContent = '';
-    slot.classList.remove('has-video', 'is-tall'); slot.style.aspectRatio = '';
+    slot.classList.remove('has-video', 'is-tall', 'is-art'); slot.style.aspectRatio = '';
     if (ph.src) {
       slot.classList.remove('is-placeholder');
       const img = el('img', { src: ph.src, alt: ph.alt || '', loading: 'lazy', decoding: 'async' });
@@ -1565,6 +1571,12 @@ const FEATURED = { photo: 'video/featured-poster.jpg', alt: 'Drone view of a fra
       if (img.complete && img.naturalWidth) check(); else img.addEventListener('load', check, { once: true });
       slot.appendChild(img);
       addClip(slot, ph.video, ph.videoPhone, ph.src);
+    } else if (slot.dataset.art && document.querySelector('#' + slot.dataset.art + ' .div-id svg')) {
+      // a division spot with no photo shows that division's icon, large, on the blueprint grid
+      slot.classList.add('is-placeholder', 'is-art');
+      const art = el('div', { class: 'ph-art', 'aria-hidden': 'true' });
+      art.appendChild(document.querySelector('#' + slot.dataset.art + ' .div-id svg').cloneNode(true));
+      slot.appendChild(art);
     } else {
       slot.classList.add('is-placeholder');
       const mark = el('div', { class: 'ph-mark' }, [el('span', { text: slot.dataset.label || 'Project photo coming soon' })]);
